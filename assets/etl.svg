@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 290" width="880" height="290" role="img" aria-label="Pipeline de inventario: APIs de WMS y ERP, Azure Data Factory, transformación SQL y PostgreSQL, con alertas en Power Automate">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#05070f"/>
+      <stop offset="1" stop-color="#151c3a"/>
+    </linearGradient>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#7df9ff" fill-opacity=".08"/>
+    </pattern>
+    <filter id="neon" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <path id="p1" d="M178 92 C 230 92, 230 140, 282 140"/>
+    <path id="p2" d="M178 188 C 230 188, 230 140, 282 140"/>
+    <path id="p3" d="M452 140 H 520"/>
+    <path id="p4" d="M680 140 H 712"/>
+    <path id="p5" d="M367 168 V 222 H 520"/>
+  </defs>
+
+  <style>
+    text  { font-family: ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace; }
+    .t    { font-size: 13px; font-weight: 700; fill: #e6e9ff; }
+    .s    { font-size: 10.5px; fill: #8b93c9; }
+    .wire { fill: none; stroke: #2a3370; stroke-width: 3; }
+    .flow { fill: none; stroke-width: 1.6; stroke-dasharray: 5 9; animation: dash 1s linear infinite; }
+    .err  { stroke-dasharray: 3 6; animation: dash 1.6s linear infinite; }
+    .box  { animation: glow 3s ease-in-out infinite; }
+    .dev  { animation: dev 6s steps(1) infinite; }
+    .prod { animation: prod 6s steps(1) infinite; }
+    .tick { animation: spin 4s linear infinite; transform-box: fill-box; transform-origin: center; }
+    .blink{ animation: blink 1s steps(2) infinite; }
+    @keyframes dash  { to { stroke-dashoffset: -28 } }
+    @keyframes glow  { 0%,100% { stroke-opacity: .45 } 50% { stroke-opacity: 1 } }
+    @keyframes dev   { 0%  { fill: #7df9ff; } 50% { fill: #2a3370; } }
+    @keyframes prod  { 0%  { fill: #2a3370; } 50% { fill: #50fa7b; } }
+    @keyframes spin  { to { transform: rotate(360deg) } }
+    @keyframes blink { 50% { opacity: 0 } }
+  </style>
+
+  <rect width="880" height="290" rx="18" fill="url(#bg)"/>
+  <rect width="880" height="290" rx="18" fill="url(#grid)"/>
+  <rect x=".5" y=".5" width="879" height="289" rx="18" fill="none" stroke="#2a3370"/>
+
+  <!-- barra superior -->
+  <text x="26" y="32" font-size="13" fill="#7df9ff">pipeline<tspan fill="#8b93c9">:</tspan> <tspan fill="#e6e9ff">inventario_wms_erp</tspan><tspan class="blink">_</tspan></text>
+  <g transform="translate(560 18)">
+    <g class="tick"><circle cx="9" cy="9" r="8" fill="none" stroke="#ffbd2e" stroke-width="1.6"/><line x1="9" y1="9" x2="9" y2="3" stroke="#ffbd2e" stroke-width="1.6"/></g>
+    <text x="24" y="14" font-size="11.5" fill="#ffbd2e">trigger: cada 1h</text>
+  </g>
+  <g transform="translate(704 16)" font-size="11">
+    <rect class="dev"  width="68" height="20" rx="10"/><text x="34" y="14" text-anchor="middle" fill="#05070f" font-weight="700">dev</text>
+    <rect class="prod" x="74" width="78" height="20" rx="10"/><text x="113" y="14" text-anchor="middle" fill="#05070f" font-weight="700">prod</text>
+  </g>
+
+  <!-- cables -->
+  <use href="#p1" class="wire"/><use href="#p2" class="wire"/><use href="#p3" class="wire"/><use href="#p4" class="wire"/>
+  <use href="#p1" class="flow" stroke="#7df9ff"/><use href="#p2" class="flow" stroke="#b388ff"/>
+  <use href="#p3" class="flow" stroke="#7df9ff"/><use href="#p4" class="flow" stroke="#50fa7b"/>
+  <use href="#p5" class="wire" stroke-width="2"/><use href="#p5" class="flow err" stroke="#ff5f56"/>
+
+  <!-- paquetes -->
+  <circle r="4.5" fill="#7df9ff" filter="url(#neon)"><animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle>
+  <circle r="4.5" fill="#b388ff" filter="url(#neon)"><animateMotion dur="2.2s" begin="1.1s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion></circle>
+  <circle r="4" fill="#7df9ff" filter="url(#neon)"><animateMotion dur="1.4s" repeatCount="indefinite"><mpath href="#p3"/></animateMotion></circle>
+  <circle r="4" fill="#50fa7b" filter="url(#neon)"><animateMotion dur="1s" repeatCount="indefinite"><mpath href="#p4"/></animateMotion></circle>
+  <circle r="3.5" fill="#ff5f56" filter="url(#neon)"><animateMotion dur="5s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.6;0.85;1" calcMode="linear"><mpath href="#p5"/></animateMotion></circle>
+
+  <!-- fuentes -->
+  <rect class="box" x="26" y="66" width="152" height="52" rx="10" fill="#0f1533" stroke="#7df9ff"/>
+  <text class="t" x="42" y="89">GET /wms/stock</text>
+  <text class="s" x="42" y="106">API REST · paginada</text>
+
+  <rect class="box" x="26" y="162" width="152" height="52" rx="10" fill="#0f1533" stroke="#b388ff" style="animation-delay:.8s"/>
+  <text class="t" x="42" y="185">GET /erp/items</text>
+  <text class="s" x="42" y="202">API REST · JSON</text>
+
+  <!-- ADF -->
+  <rect class="box" x="282" y="108" width="170" height="64" rx="12" fill="#0f1533" stroke="#0078D4" stroke-width="2" style="animation-delay:1.2s"/>
+  <text class="t" x="296" y="132">Azure Data Factory</text>
+  <text class="s" x="296" y="149">ForEach · retry policy</text>
+  <text class="s" x="296" y="163" fill="#50fa7b">✔ valida antes de borrar</text>
+
+  <!-- SQL -->
+  <rect class="box" x="520" y="108" width="160" height="64" rx="12" fill="#0f1533" stroke="#ff6ec7" stroke-width="2" style="animation-delay:1.8s"/>
+  <text class="t" x="534" y="132">SQL transform</text>
+  <text class="s" x="534" y="149">WITH cte AS (...)</text>
+  <text class="s" x="534" y="163">jsonb · limpieza</text>
+
+  <!-- Postgres -->
+  <g transform="translate(712 104)">
+    <path d="M0 12 C0 -4 140 -4 140 12 V60 C140 76 0 76 0 60 Z" fill="#0f1533" stroke="#4169E1" stroke-width="2" class="box" style="animation-delay:2.4s"/>
+    <ellipse cx="70" cy="12" rx="70" ry="10" fill="none" stroke="#4169E1" stroke-opacity=".6"/>
+    <text class="t" x="70" y="42" text-anchor="middle">PostgreSQL</text>
+    <text class="s" x="70" y="58" text-anchor="middle">tablas inventario</text>
+  </g>
+
+  <!-- alerta -->
+  <rect x="520" y="200" width="250" height="44" rx="10" fill="#1a0f1f" stroke="#ff5f56" stroke-opacity=".7"/>
+  <text class="t" x="536" y="219" style="font-size:12px">on_error → webhook</text>
+  <text class="s" x="536" y="235">Power Automate notifica al equipo</text>
+
+  <text x="26" y="272" font-size="11" fill="#8b93c9">// migrado de 2 flujos n8n → 1 pipeline · pruebas de transformación en Node.js</text>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 26" width="880" height="26" role="img" aria-label="separador binario">
+  <defs>
+    <linearGradient id="f" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7df9ff" stop-opacity="0"/>
+      <stop offset=".2" stop-color="#7df9ff" stop-opacity=".9"/>
+      <stop offset=".5" stop-color="#b388ff" stop-opacity="1"/>
+      <stop offset=".8" stop-color="#7df9ff" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#7df9ff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="m"><rect width="880" height="26" fill="url(#f)"/></mask>
+  </defs>
+  <style>
+    text { font-family: ui-monospace, Consolas, monospace; font-size: 11px; letter-spacing: 2px; }
+    .s { animation: slide 18s linear infinite; }
+    @keyframes slide { from { transform: translateX(0) } to { transform: translateX(-880px) } }
+  </style>
+  <g mask="url(#m)">
+    <line x1="0" y1="13" x2="880" y2="13" stroke="#2a3370"/>
+    <g class="s" fill="#7df9ff" opacity=".75">
+      <text x="0" y="17" textLength="876" lengthAdjust="spacing">1100111100110101010101000101011111001011110100111010001000011000001001110000011010100101110101011010</text>
+      <text x="880" y="17" textLength="876" lengthAdjust="spacing">1100111100110101010101000101011111001011110100111010001000011000001001110000011010100101110101011010</text>
+    </g>
+  </g>
+</svg>

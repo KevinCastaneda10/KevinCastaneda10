@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 230" width="880" height="230" role="img" aria-label="Flujo de integración animado: WhatsApp, Twilio, Node.js, IA, Azure Data Factory y PostgreSQL">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1026"/>
+      <stop offset="1" stop-color="#1a1f4a"/>
+    </linearGradient>
+    <filter id="neon" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse">
+      <path d="M22 0H0V22" fill="none" stroke="#7df9ff" stroke-opacity=".05"/>
+    </pattern>
+    <path id="wire" d="M95 120 H785"/>
+  </defs>
+
+  <style>
+    text   { font-family: 'Segoe UI', Ubuntu, 'Helvetica Neue', sans-serif; }
+    .mono  { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .flow  { stroke-dasharray: 6 10; animation: dash 1.2s linear infinite; }
+    .node  { animation: breathe 3s ease-in-out infinite; }
+    .n2 { animation-delay: .5s } .n3 { animation-delay: 1s } .n4 { animation-delay: 1.5s } .n5 { animation-delay: 2s } .n6 { animation-delay: 2.5s }
+    .ring  { animation: ring 3s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+    .blink { animation: blink 1s steps(2) infinite; }
+    @keyframes dash    { to { stroke-dashoffset: -32 } }
+    @keyframes breathe { 0%,100% { stroke-opacity: .35 } 50% { stroke-opacity: 1 } }
+    @keyframes ring    { 0% { transform: scale(.8); opacity: .8 } 100% { transform: scale(1.5); opacity: 0 } }
+    @keyframes blink   { 50% { opacity: 0 } }
+  </style>
+
+  <rect width="880" height="230" rx="18" fill="url(#bg)"/>
+  <rect width="880" height="230" rx="18" fill="url(#grid)"/>
+
+  <text x="28" y="34" font-size="13" fill="#7df9ff" class="mono">&gt; pipeline.run()<tspan class="blink">_</tspan></text>
+  <text x="852" y="34" font-size="12" fill="#8b93c9" text-anchor="end" class="mono">datos en tiempo real ⚡</text>
+
+  <!-- cable -->
+  <line x1="95" y1="120" x2="785" y2="120" stroke="#2a3370" stroke-width="4"/>
+  <line x1="95" y1="120" x2="785" y2="120" stroke="#7df9ff" stroke-width="2" class="flow"/>
+
+  <!-- paquetes viajando -->
+  <circle r="5" fill="#7df9ff" filter="url(#neon)">
+    <animateMotion dur="4s" repeatCount="indefinite"><mpath href="#wire"/></animateMotion>
+  </circle>
+  <circle r="4" fill="#ff6ec7" filter="url(#neon)">
+    <animateMotion dur="4s" begin="1.3s" repeatCount="indefinite"><mpath href="#wire"/></animateMotion>
+  </circle>
+  <circle r="4" fill="#b388ff" filter="url(#neon)">
+    <animateMotion dur="4s" begin="2.6s" repeatCount="indefinite"><mpath href="#wire"/></animateMotion>
+  </circle>
+
+  <!-- nodos -->
+  <g>
+    <circle class="ring" cx="95" cy="120" r="34" fill="none" stroke="#25D366"/>
+    <circle class="node" cx="95" cy="120" r="34" fill="#0f1533" stroke="#25D366" stroke-width="2.5"/>
+    <text x="95" y="128" font-size="22" text-anchor="middle">💬</text>
+    <text x="95" y="178" font-size="13" fill="#e6e9ff" text-anchor="middle" font-weight="600">WhatsApp</text>
+    <text x="95" y="196" font-size="10.5" fill="#8b93c9" text-anchor="middle">Usuario</text>
+  </g>
+  <g>
+    <circle class="node n2" cx="233" cy="120" r="34" fill="#0f1533" stroke="#F22F46" stroke-width="2.5"/>
+    <text x="233" y="128" font-size="22" text-anchor="middle">📡</text>
+    <text x="233" y="178" font-size="13" fill="#e6e9ff" text-anchor="middle" font-weight="600">Twilio Studio</text>
+    <text x="233" y="196" font-size="10.5" fill="#8b93c9" text-anchor="middle">Flujos · OTP · Sync</text>
+  </g>
+  <g>
+    <circle class="node n3" cx="371" cy="120" r="34" fill="#0f1533" stroke="#68A063" stroke-width="2.5"/>
+    <text x="371" y="128" font-size="22" text-anchor="middle">⚙️</text>
+    <text x="371" y="178" font-size="13" fill="#e6e9ff" text-anchor="middle" font-weight="600">Node.js API</text>
+    <text x="371" y="196" font-size="10.5" fill="#8b93c9" text-anchor="middle">NestJS · Express</text>
+  </g>
+  <g>
+    <circle class="ring" cx="509" cy="120" r="38" fill="none" stroke="#b388ff" style="animation-delay:1.5s"/>
+    <circle class="node n4" cx="509" cy="120" r="38" fill="#0f1533" stroke="#b388ff" stroke-width="3"/>
+    <text x="509" y="129" font-size="26" text-anchor="middle">🤖</text>
+    <text x="509" y="182" font-size="13" fill="#e6e9ff" text-anchor="middle" font-weight="600">IA / Agentes</text>
+    <text x="509" y="200" font-size="10.5" fill="#8b93c9" text-anchor="middle">LLMs · n8n · Automate</text>
+  </g>
+  <g>
+    <circle class="node n5" cx="647" cy="120" r="34" fill="#0f1533" stroke="#0078D4" stroke-width="2.5"/>
+    <text x="647" y="128" font-size="22" text-anchor="middle">☁️</text>
+    <text x="647" y="178" font-size="13" fill="#e6e9ff" text-anchor="middle" font-weight="600">Azure Data Factory</text>
+    <text x="647" y="196" font-size="10.5" fill="#8b93c9" text-anchor="middle">ETL · Pipelines</text>
+  </g>
+  <g>
+    <circle class="node n6" cx="785" cy="120" r="34" fill="#0f1533" stroke="#4169E1" stroke-width="2.5"/>
+    <text x="785" y="128" font-size="22" text-anchor="middle">🗄️</text>
+    <text x="785" y="178" font-size="13" fill="#e6e9ff" text-anchor="middle" font-weight="600">PostgreSQL</text>
+    <text x="785" y="196" font-size="10.5" fill="#8b93c9" text-anchor="middle">Azure Flexible</text>
+  </g>
+</svg>
